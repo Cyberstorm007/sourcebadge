@@ -34,3 +34,8 @@ Use the exit code in continuous integration. The check is textual. It cannot pro
 ## Contributions
 
 Open an issue with a minimal synthetic input, command and expected result. For code changes, add a regression test and run the example and test suite above. Preserve existing author credits.
+
+
+## Leave third-party code untouched
+
+Pass `--exclude 'third_party/*' --exclude 'generated/*.py'` to omit vendored or generated files from the check. Patterns match the complete relative POSIX path, are case sensitive and allow * to cross directory separators. No files are modified. If all supported files are excluded the command still exits 2.

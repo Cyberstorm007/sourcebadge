@@ -31,3 +31,17 @@ class Audit(unittest.TestCase):
     def test_invalid(self):
         with self.assertRaises(ValueError):
             audit(self.root, "")
+
+
+class AdditionalCoverage(unittest.TestCase):
+    def test_exclude(self):
+        with TemporaryDirectory() as d:
+            (Path(d)/"third_party").mkdir()
+            (Path(d)/"third_party/tool.py").touch()
+            (Path(d)/"mine.py").touch()
+            self.assertEqual(audit(d, "Demo", ["third_party/*"])["missing"], ["mine.py"])
+
+    def test_case(self):
+        with TemporaryDirectory() as d:
+            (Path(d)/"Mine.py").touch()
+            self.assertEqual(audit(d, "Demo", ["mine.py"])["checked"], 1)
